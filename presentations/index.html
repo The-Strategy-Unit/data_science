@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c4ac308294654e78a3569e6608015f0a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5875eea72592f6bdc3071cc55df59a86.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c4ac308294654e78a3569e6608015f0a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f5c9f1eb86e8f7be87d0d92a1a6ab761.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4e6c7b1e9956dfec93e6eab3b5466754.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f5c9f1eb86e8f7be87d0d92a1a6ab761.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -102,12 +103,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -142,7 +137,7 @@ window.Quarto = {
 
 <link rel="alternate" type="application/rss+xml" title="Data Science @ The Strategy Unit" href="index.xml" data-external="1"></head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -165,6 +160,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -194,13 +190,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -294,6 +296,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -308,15 +311,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Data Science @ The Strategy Unit</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -374,8 +376,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -387,7 +390,7 @@ window.Quarto = {
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(58)</span></div></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -415,50 +418,51 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1793032941000" data-listing-file-modified-sort="1793032941315" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1256">
-<div class="thumbnail"><a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1798284165000" data-listing-file-modified-sort="1798284165779" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1256">
+<div class="thumbnail"><a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external">OpenPlan Hospital Capacity Model</a>
+<a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external-icon">OpenPlan Hospital Capacity Model</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external">
+<a href="../presentations/2026-10-14_capcon_team_brief/index.html" class="no-external-icon">
 <div class="listing-date">
-Oct 26, 2026
+Dec 26, 2026
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1790208000000" data-listing-file-modified-sort="1793032941314" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="656">
-<div class="thumbnail"><a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1790208000000" data-listing-file-modified-sort="1798284165777" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="656">
+<div class="thumbnail"><a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external">Vibe coding for fun and profit</a>
+<a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external-icon">Vibe coding for fun and profit</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external">Or How I learned to stop worrying and love the clankers</a>
+<a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external-icon">Or How I learned to stop worrying and love the clankers</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external">
+<a href="../presentations/2026-09-24_vibe_coding/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 24, 2026
 </div>
@@ -468,53 +472,54 @@ Chris Beeley
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1788912000000" data-listing-file-modified-sort="1793032941334" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1749">
-<div class="thumbnail"><a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1788912000000" data-listing-file-modified-sort="1798284165810" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1749">
+<div class="thumbnail"><a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external">OpenPlan Hospital Capacity Model</a>
+<a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external-icon">OpenPlan Hospital Capacity Model</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external">
+<a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 9, 2026
 </div>
-</a><div class="listing-author"><a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2026-10-14_nhp_slt_capcon/index.html" class="no-external-icon">
 </a><a href="mailto:claire.welsh8@nhs.net" target="_blank">Claire Welsh</a>, <a href="mailto:Paul.Seamer@mlcsu.nhs.uk" target="_blank">Paul Seamer</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1785196800000" data-listing-file-modified-sort="1793032941313" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="200">
-<div class="thumbnail"><a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1785196800000" data-listing-file-modified-sort="1798284165775" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="200">
+<div class="thumbnail"><a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external">TPMAs (Types of Potentially Mitigatable Activity)</a>
+<a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external-icon">TPMAs (Types of Potentially Mitigatable Activity)</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external">Your questions answered!</a>
+<a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external-icon">Your questions answered!</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external">
+<a href="../presentations/2026-07-28_tpma-dev-day/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 28, 2026
 </div>
@@ -524,53 +529,54 @@ SU Data Science Team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1784073600000" data-listing-file-modified-sort="1793032941313" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1386">
-<div class="thumbnail"><a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1784073600000" data-listing-file-modified-sort="1798284165775" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1386">
+<div class="thumbnail"><a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external">Technical architecture and technical debt</a>
+<a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external-icon">Technical architecture and technical debt</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external">What they are and why it matters</a>
+<a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external-icon">What they are and why it matters</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external">
+<a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 15, 2026
 </div>
-</a><div class="listing-author"><a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2026-07-15_tech_debt/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-listing-date-sort="1775692800000" data-listing-file-modified-sort="1793032941312" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="294">
-<div class="thumbnail"><a href="../presentations/2026-04-09_proj_github/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-listing-date-sort="1775692800000" data-listing-file-modified-sort="1798284165774" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="294">
+<div class="thumbnail"><a href="../presentations/2026-04-09_proj_github/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-04-09_proj_github/index.html" class="no-external">Project management in GitHub</a>
+<a href="../presentations/2026-04-09_proj_github/index.html" class="no-external-icon">Project management in GitHub</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2026-04-09_proj_github/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2026-04-09_proj_github/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-04-09_proj_github/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-04-09_proj_github/index.html" class="no-external">
+<a href="../presentations/2026-04-09_proj_github/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 9, 2026
 </div>
@@ -580,25 +586,24 @@ Chris Beeley
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-listing-date-sort="1773792000000" data-listing-file-modified-sort="1793032941312" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="154">
-<div class="thumbnail"><a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-listing-date-sort="1773792000000" data-listing-file-modified-sort="1798284165774" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="154">
+<div class="thumbnail"><a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external">A digital exclusion risk index</a>
+<a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external-icon">A digital exclusion risk index</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external">
+<a href="../presentations/2026-03-18_digital_exclusion/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 18, 2026
 </div>
@@ -608,277 +613,285 @@ Fran Barton
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-listing-date-sort="1773273600000" data-listing-file-modified-sort="1793032941306" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="593">
-<div class="thumbnail"><a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-listing-date-sort="1773273600000" data-listing-file-modified-sort="1798284165763" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="593">
+<div class="thumbnail"><a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external">Managing your environment</a>
+<a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external-icon">Managing your environment</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external">Trying to avoid ‘it works on my machine’</a>
+<a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external-icon">Trying to avoid ‘it works on my machine’</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external">
+<a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 12, 2026
 </div>
-</a><div class="listing-author"><a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2026-03-12_managing-your-environment/index.html" class="no-external-icon">
 </a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>, <a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-listing-date-sort="1764806400000" data-listing-file-modified-sort="1793032941305" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="641">
-<div class="thumbnail"><a href="../presentations/2025-12-04_whose_application/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-listing-date-sort="1764806400000" data-listing-file-modified-sort="1798284165762" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="503">
+<div class="thumbnail"><a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-12-04_whose_application/index.html" class="no-external">Whose application is it anyway?</a>
+<a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external-icon">Multidisciplinary analytical pipelines: Productionising a business critical simulation model</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-12-04_whose_application/index.html" class="no-external">Building products for everyone in the UK health and care system</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-12-04_whose_application/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-12-04_whose_application/index.html" class="no-external">
+<a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 4, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-12-04_whose_application/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-listing-date-sort="1764806400000" data-listing-file-modified-sort="1793032941305" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="503">
-<div class="thumbnail"><a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-listing-date-sort="1764806400000" data-listing-file-modified-sort="1798284165763" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="641">
+<div class="thumbnail"><a href="../presentations/2025-12-04_whose_application/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external">Multidisciplinary analytical pipelines: Productionising a business critical simulation model</a>
+<a href="../presentations/2025-12-04_whose_application/index.html" class="no-external-icon">Whose application is it anyway?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external"></a>
+<a href="../presentations/2025-12-04_whose_application/index.html" class="no-external-icon">Building products for everyone in the UK health and care system</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-12-04_whose_application/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external">
+<a href="../presentations/2025-12-04_whose_application/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 4, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-12-04_multidisciplinary_pipelines/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-12-04_whose_application/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-listing-date-sort="1763078400000" data-listing-file-modified-sort="1793032941305" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2195">
-<div class="thumbnail"><a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-listing-date-sort="1763078400000" data-listing-file-modified-sort="1798284165752" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="423">
+<div class="thumbnail"><a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external">Unit Testing</a>
+<a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external-icon">Better together</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external"></a>
+<a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external-icon">Lessons from RAP Drop-ins</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external">
+<a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 14, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external-icon">
+</a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="11" data-listing-date-sort="1763078400000" data-listing-file-modified-sort="1798284165762" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2195">
+<div class="thumbnail"><a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external-icon">Unit Testing</a>
+</h3>
+<div class="listing-description">
+<a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external-icon">
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external-icon">
+<div class="listing-date">
+Nov 14, 2025
+</div>
+</a><div class="listing-author"><a href="../presentations/2025-11-14_unit-testing/index.html" class="no-external-icon">
 </a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-listing-date-sort="1763078400000" data-listing-file-modified-sort="1793032941298" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="423">
-<div class="thumbnail"><a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-listing-date-sort="1762992000000" data-listing-file-modified-sort="1798284165747" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="771">
+<div class="thumbnail"><a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external">Better together</a>
+<a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external-icon">Zhuzhing custom error messages with {cli}</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external">Lessons from RAP Drop-ins</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external">
-<div class="listing-date">
-Nov 14, 2025
-</div>
-</a><div class="listing-author"><a href="../presentations/2025-11-14_rap-drop-ins-nhsr2025/index.html" class="no-external">
-</a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
-</div>
-
-</div>
-</div>
-<div class="quarto-post image-right" data-index="12" data-listing-date-sort="1762992000000" data-listing-file-modified-sort="1793032941296" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1721">
-<div class="thumbnail"><a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external">
-
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external">Word is better than Quarto?</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external">NHS RPySOC 2025</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external">
-
-</a></div>
-</div>
-<div class="metadata">
-<a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external">
+<a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 13, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external">
-</a><a href="mailto:jacqueline.grout@nhs.net" target="_blank">Jacqueline Grout</a>, <a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>
-</div>
-
-</div>
-</div>
-<div class="quarto-post image-right" data-index="13" data-listing-date-sort="1762992000000" data-listing-file-modified-sort="1793032941295" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="771">
-<div class="thumbnail"><a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external">
-
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external">Zhuzhing custom error messages with {cli}</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external">
-
-</a></div>
-</div>
-<div class="metadata">
-<a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external">
-<div class="listing-date">
-Nov 13, 2025
-</div>
-</a><div class="listing-author"><a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-11-13_error_messages_with_cli/index.html" class="no-external-icon">
 </a><a href="mailto:francis.barton@nhs.net" target="_blank">Fran Barton</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-listing-date-sort="1762387200000" data-listing-file-modified-sort="1793032941295" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="321">
-<div class="thumbnail"><a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-listing-date-sort="1762992000000" data-listing-file-modified-sort="1798284165748" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1721">
+<div class="thumbnail"><a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external">Collaborating with GitHub</a>
+<a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external-icon">Word is better than Quarto?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external">What is GitHub? Basic introduction</a>
+<a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external-icon">NHS RPySOC 2025</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external">
+<a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external-icon">
+<div class="listing-date">
+Nov 13, 2025
+</div>
+</a><div class="listing-author"><a href="../presentations/2025-11-13_nhsrpysoc-2025-word/index.html" class="no-external-icon">
+</a><a href="mailto:jacqueline.grout@nhs.net" target="_blank">Jacqueline Grout</a>, <a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="14" data-listing-date-sort="1762387200000" data-listing-file-modified-sort="1798284165747" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="321">
+<div class="thumbnail"><a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external-icon">Collaborating with GitHub</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external-icon">What is GitHub? Basic introduction</a>
+</div>
+<div class="listing-description">
+<a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external-icon">
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 6, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-11-06_intro-to-github/index.html" class="no-external-icon">
 </a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-listing-date-sort="1762300800000" data-listing-file-modified-sort="1793032941295" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="407">
-<div class="thumbnail"><a href="../presentations/2025-11-05_case-example/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-listing-date-sort="1762300800000" data-listing-file-modified-sort="1798284165747" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="407">
+<div class="thumbnail"><a href="../presentations/2025-11-05_case-example/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-11-05_case-example/index.html" class="no-external">Case study presentation- modelling acute hospital demand, collaboratively and openly</a>
+<a href="../presentations/2025-11-05_case-example/index.html" class="no-external-icon">Case study presentation- modelling acute hospital demand, collaboratively and openly</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-11-05_case-example/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-11-05_case-example/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-11-05_case-example/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-11-05_case-example/index.html" class="no-external">
+<a href="../presentations/2025-11-05_case-example/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 5, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-11-05_case-example/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-11-05_case-example/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley, Head of data science, Strategy Unit</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-listing-date-sort="1757548800000" data-listing-file-modified-sort="1793032941295" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2126">
-<div class="thumbnail"><a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="16" data-listing-date-sort="1757548800000" data-listing-file-modified-sort="1798284165747" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2126">
+<div class="thumbnail"><a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external">Efficient Coding</a>
+<a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external-icon">Efficient Coding</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external">Principles and Practices for Performant Code</a>
+<a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external-icon">Principles and Practices for Performant Code</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external">
+<a href="../presentations/2025-09-11_efficient-coding/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 11, 2025
 </div>
@@ -888,165 +901,174 @@ Eirini &amp; Rhian, DS @ SU
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-listing-date-sort="1756944000000" data-listing-file-modified-sort="1793032941291" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1011">
-<div class="thumbnail"><a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="17" data-listing-date-sort="1756944000000" data-listing-file-modified-sort="1798284165741" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1011">
+<div class="thumbnail"><a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external">Transforming Hospital Planning with an Open-Source Demand Model</a>
+<a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external-icon">Transforming Hospital Planning with an Open-Source Demand Model</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external">
+<a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 4, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-09-04_demand-presentation/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-listing-date-sort="1756425600000" data-listing-file-modified-sort="1793032941290" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="543">
-<div class="thumbnail"><a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="18" data-listing-date-sort="1756425600000" data-listing-file-modified-sort="1798284165739" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="543">
+<div class="thumbnail"><a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external">Building a model by the NHS, for the NHS</a>
+<a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external-icon">Building a model by the NHS, for the NHS</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external">Forecasting future hospital activity and the left shift of care ADRUK 2025</a>
+<a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external-icon">Forecasting future hospital activity and the left shift of care ADRUK 2025</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external">
+<a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 29, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-08-29_adruk-nhp/index.html" class="no-external-icon">
 </a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-listing-date-sort="1752710400000" data-listing-file-modified-sort="1793032941289" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1322">
-<div class="thumbnail"><a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="19" data-listing-date-sort="1752710400000" data-listing-file-modified-sort="1798284165738" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1322">
+<div class="thumbnail"><a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external">Deploy to Posit Connect</a>
+<a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external-icon">Deploy to Posit Connect</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external">Coffee and Coding</a>
+<a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external-icon">Coffee and Coding</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external">
+<a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 17, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-07-17_deploy-to-connect/index.html" class="no-external-icon">
 </a><a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>, <a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-listing-date-sort="1749168000000" data-listing-file-modified-sort="1793032941283" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1795">
-<div class="thumbnail"><a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="20" data-listing-date-sort="1749168000000" data-listing-file-modified-sort="1798284165727" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1795">
+<div class="thumbnail"><a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external">Data science in the UK NHS</a>
+<a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external-icon">Data science in the UK NHS</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external">Building a model and building a community</a>
+<a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external-icon">Building a model and building a community</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external">
+<a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 6, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-06-06_nhsr_nhp/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>, <a href="mailto:claire.welsh8@nhs.net" target="_blank">Claire Welsh</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-listing-date-sort="1746576000000" data-listing-file-modified-sort="1793032941273" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4502">
-<div class="thumbnail"><a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="21" data-listing-date-sort="1746576000000" data-listing-file-modified-sort="1798284165711" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4502">
+<div class="thumbnail"><a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external">NHP Demand and Capacity (D&amp;C) Model</a>
+<a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external-icon">NHP Demand and Capacity (D&amp;C) Model</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external">A Technical Deep Dive for Data Scientists</a>
+<a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external-icon">A Technical Deep Dive for Data Scientists</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external">
+<a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external-icon">
 <div class="listing-date">
 May 7, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-05-13_NHP_DS_deep_dive/index.html" class="no-external-icon">
 </a><a href="mailto:claire.welsh8@nhs.net" target="_blank">Claire Welsh</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="22" data-listing-date-sort="1741824000000" data-listing-file-modified-sort="1793032941267" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="310">
-<div class="thumbnail"><a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="22" data-listing-date-sort="1741824000000" data-listing-file-modified-sort="1798284165701" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="310">
+<div class="thumbnail"><a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external">Package tour of sconn</a>
+<a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external-icon">Package tour of sconn</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external">An R package to connect to databricks</a>
+<a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external-icon">An R package to connect to databricks</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external">
+<a href="../presentations/2025-03-13_sconn-r-pkg-databricks/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 13, 2025
 </div>
@@ -1056,333 +1078,291 @@ Fran Barton
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="23" data-listing-date-sort="1740614400000" data-listing-file-modified-sort="1793032941266" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="987">
-<div class="thumbnail"><a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="23" data-listing-date-sort="1740614400000" data-listing-file-modified-sort="1798284165699" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="802">
+<div class="thumbnail"><a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external">Word is better than Quarto?</a>
+<a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external-icon">Deployment of a probabilistic simulation model for predicting demand for acute healthcare in the NHS</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external">Mail merge is back, baby!</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external">
+<a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 27, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external-icon">
+</a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="24" data-listing-date-sort="1740614400000" data-listing-file-modified-sort="1798284165699" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="987">
+<div class="thumbnail"><a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external-icon">Word is better than Quarto?</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external-icon">Mail merge is back, baby!</a>
+</div>
+<div class="listing-description">
+<a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external-icon">
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external-icon">
+<div class="listing-date">
+Feb 27, 2025
+</div>
+</a><div class="listing-author"><a href="../presentations/2025-02-27_word-not-quarto/index.html" class="no-external-icon">
 </a><a href="mailto:jacqueline.grout@nhs.net" target="_blank">Jac Grout</a>, <a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="24" data-listing-date-sort="1740614400000" data-listing-file-modified-sort="1793032941266" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="802">
-<div class="thumbnail"><a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="25" data-listing-date-sort="1736985600000" data-listing-file-modified-sort="1798284165698" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="629">
+<div class="thumbnail"><a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external">Deployment of a probabilistic simulation model for predicting demand for acute healthcare in the NHS</a>
+<a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external-icon">A gentle introduction to databricks</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external"></a>
+<a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external-icon">What the heck is databricks?</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external">
-<div class="listing-date">
-Feb 27, 2025
-</div>
-</a><div class="listing-author"><a href="../presentations/2025-02-27_nhp-deployment/index.html" class="no-external">
-</a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
-</div>
-
-</div>
-</div>
-<div class="quarto-post image-right" data-index="25" data-listing-date-sort="1736985600000" data-listing-file-modified-sort="1793032941265" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="629">
-<div class="thumbnail"><a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external">
-
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external">A gentle introduction to databricks</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external">What the heck is databricks?</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external">
-
-</a></div>
-</div>
-<div class="metadata">
-<a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external">
+<a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 16, 2025
 </div>
-</a><div class="listing-author"><a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2025-01-16_c-and-c-databricks/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="26" data-listing-date-sort="1733270400000" data-listing-file-modified-sort="1793032941265" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="527">
-<div class="thumbnail"><a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="26" data-listing-date-sort="1733270400000" data-listing-file-modified-sort="1798284165698" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="527">
+<div class="thumbnail"><a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external">What the heck do I do all day?</a>
+<a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external-icon">What the heck do I do all day?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external">Transitioning to management from a technical analytical role</a>
+<a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external-icon">Transitioning to management from a technical analytical role</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external">
+<a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 4, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-12-04_what-the-heck/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="27" data-listing-date-sort="1733097600000" data-listing-file-modified-sort="1793032941264" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="513">
-<div class="thumbnail"><a href="../presentations/2024-12-02_dhsc/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="27" data-listing-date-sort="1733097600000" data-listing-file-modified-sort="1798284165697" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="513">
+<div class="thumbnail"><a href="../presentations/2024-12-02_dhsc/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-12-02_dhsc/index.html" class="no-external">DHSC presentation</a>
+<a href="../presentations/2024-12-02_dhsc/index.html" class="no-external-icon">DHSC presentation</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-12-02_dhsc/index.html" class="no-external">NHS-R and data science at the Strategy Unit</a>
+<a href="../presentations/2024-12-02_dhsc/index.html" class="no-external-icon">NHS-R and data science at the Strategy Unit</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-12-02_dhsc/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-12-02_dhsc/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-12-02_dhsc/index.html" class="no-external">
+<a href="../presentations/2024-12-02_dhsc/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 2, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-12-02_dhsc/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-12-02_dhsc/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="28" data-listing-date-sort="1732665600000" data-listing-file-modified-sort="1793032941263" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="420">
-<div class="thumbnail"><a href="../presentations/2024-11-27_text-mining/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="28" data-listing-date-sort="1732665600000" data-listing-file-modified-sort="1798284165696" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="420">
+<div class="thumbnail"><a href="../presentations/2024-11-27_text-mining/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-11-27_text-mining/index.html" class="no-external">Text mining</a>
+<a href="../presentations/2024-11-27_text-mining/index.html" class="no-external-icon">Text mining</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-11-27_text-mining/index.html" class="no-external">What it can and can’t do, and what it could do</a>
+<a href="../presentations/2024-11-27_text-mining/index.html" class="no-external-icon">What it can and can’t do, and what it could do</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-11-27_text-mining/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-11-27_text-mining/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-11-27_text-mining/index.html" class="no-external">
+<a href="../presentations/2024-11-27_text-mining/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 27, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-11-27_text-mining/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-11-27_text-mining/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="29" data-listing-date-sort="1732579200000" data-listing-file-modified-sort="1793032941262" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="351">
-<div class="thumbnail"><a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="29" data-listing-date-sort="1732579200000" data-listing-file-modified-sort="1798284165695" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="351">
+<div class="thumbnail"><a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external">Text mining</a>
+<a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external-icon">Text mining</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external">Some practical examples</a>
+<a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external-icon">Some practical examples</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external">
+<a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 26, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-11-26_text-mining-yh/index.html" class="no-external-icon">
 </a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="30" data-listing-date-sort="1732233600000" data-listing-file-modified-sort="1793032941254" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="761">
-<div class="thumbnail"><a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="30" data-listing-date-sort="1732233600000" data-listing-file-modified-sort="1798284165688" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1351">
+<div class="thumbnail"><a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external">Forged in fire</a>
+<a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external-icon">GitHub as a team sport</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external">Project management lessons from the frontline</a>
+<a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external-icon">NHS RPySOC 2024</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external">
+<a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 22, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external">
-</a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
-</div>
-
-</div>
-</div>
-<div class="quarto-post image-right" data-index="31" data-listing-date-sort="1732233600000" data-listing-file-modified-sort="1793032941258" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1351">
-<div class="thumbnail"><a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external">
-
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external">GitHub as a team sport</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external">NHS RPySOC 2024</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external">
-
-</a></div>
-</div>
-<div class="metadata">
-<a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external">
-<div class="listing-date">
-Nov 22, 2024
-</div>
-</a><div class="listing-author"><a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-11-22_github-team-sport-rpysoc/index.html" class="no-external-icon">
 </a><a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="32" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1793032941254" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="937">
-<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="31" data-listing-date-sort="1732233600000" data-listing-file-modified-sort="1798284165682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="761">
+<div class="thumbnail"><a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external">Computer Vision</a>
+<a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external-icon">Forged in fire</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external">Is this AI?</a>
+<a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external-icon">Project management lessons from the frontline</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external">
+<a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external-icon">
 <div class="listing-date">
-Oct 10, 2024
+Nov 22, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external">
-</a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
-</div>
-
-</div>
-</div>
-<div class="quarto-post image-right" data-index="33" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1793032941254" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="650">
-<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external">
-
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external">Identifying patients at risk</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external">Is this AI?</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external">
-
-</a></div>
-</div>
-<div class="metadata">
-<a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external">
-<div class="listing-date">
-Oct 10, 2024
-</div>
-</a><div class="listing-author"><a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external">
-</a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
+</a><div class="listing-author"><a href="../presentations/2024-11-21_agile_project_management/index.html" class="no-external-icon">
+</a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="34" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1793032941253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1030">
-<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="32" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1798284165680" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1030">
+<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external">Large Language Models (LLMs): Is this AI?</a>
+<a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external-icon">Large Language Models (LLMs): Is this AI?</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external">
+<a href="../presentations/2024-10-10_what-is-ai-matt/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 10, 2024
 </div>
@@ -1392,25 +1372,24 @@ Data Science team, Strategy Unit
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="35" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1793032941253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="879">
-<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="33" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1798284165679" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="879">
+<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external">What is AI?</a>
+<a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external-icon">What is AI?</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external">
+<a href="../presentations/2024-10-10_what-is-ai-chris/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 10, 2024
 </div>
@@ -1420,25 +1399,87 @@ Data science team, Strategy Unit
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="36" data-listing-date-sort="1728432000000" data-listing-file-modified-sort="1793032941252" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="390">
-<div class="thumbnail"><a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="34" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1798284165682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="650">
+<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external">RAP</a>
+<a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external-icon">Identifying patients at risk</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external">A cautionary tale</a>
+<a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external-icon">Is this AI?</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external">
+<a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 10, 2024
+</div>
+</a><div class="listing-author"><a href="../presentations/2024-10-10_what-is-ai-yiwen/index.html" class="no-external-icon">
+</a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="35" data-listing-date-sort="1728518400000" data-listing-file-modified-sort="1798284165682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="937">
+<div class="thumbnail"><a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external-icon">Computer Vision</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external-icon">Is this AI?</a>
+</div>
+<div class="listing-description">
+<a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external-icon">
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 10, 2024
+</div>
+</a><div class="listing-author"><a href="../presentations/2024-10-10_what-is-ai-tom/index.html" class="no-external-icon">
+</a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="36" data-listing-date-sort="1728432000000" data-listing-file-modified-sort="1798284165678" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="390">
+<div class="thumbnail"><a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external-icon">RAP</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external-icon">A cautionary tale</a>
+</div>
+<div class="listing-description">
+<a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external-icon">
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../presentations/2024-10-09-rap-cautionary-tales/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 9, 2024
 </div>
@@ -1448,589 +1489,619 @@ Tom Jemmett
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="37" data-listing-date-sort="1725494400000" data-listing-file-modified-sort="1793032941249" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1159">
-<div class="thumbnail"><a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="37" data-listing-date-sort="1725494400000" data-listing-file-modified-sort="1798284165673" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1159">
+<div class="thumbnail"><a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external">Using R and Python to model future hospital activity</a>
+<a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external-icon">Using R and Python to model future hospital activity</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external">EARL Conference 2024</a>
+<a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external-icon">EARL Conference 2024</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external">
+<a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 5, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-09-05_earl-nhp/index.html" class="no-external-icon">
 </a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>, <a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>, <a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="38" data-listing-date-sort="1724284800000" data-listing-file-modified-sort="1793032941247" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="999">
-<div class="thumbnail"><a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="38" data-listing-date-sort="1724284800000" data-listing-file-modified-sort="1798284165671" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="999">
+<div class="thumbnail"><a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external">Agile and scrum working</a>
+<a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external-icon">Agile and scrum working</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external">
+<a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 22, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-08-22_agile-and-scrum/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="39" data-listing-date-sort="1717027200000" data-listing-file-modified-sort="1793032941246" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1277">
-<div class="thumbnail"><a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="39" data-listing-date-sort="1717027200000" data-listing-file-modified-sort="1798284165669" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1277">
+<div class="thumbnail"><a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external">Open source licensing</a>
+<a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external-icon">Open source licensing</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external">Or: how I learned to stop worrying and love openness</a>
+<a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external-icon">Or: how I learned to stop worrying and love openness</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external">
+<a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external-icon">
 <div class="listing-date">
 May 30, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-05-30_open-source-licensing/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="40" data-listing-date-sort="1716422400000" data-listing-file-modified-sort="1793032941243" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2080">
-<div class="thumbnail"><a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="40" data-listing-date-sort="1716422400000" data-listing-file-modified-sort="1798284165665" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2080">
+<div class="thumbnail"><a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external">GitHub as a team sport</a>
+<a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external-icon">GitHub as a team sport</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external">DfT QA Month</a>
+<a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external-icon">DfT QA Month</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external">
+<a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external-icon">
 <div class="listing-date">
 May 23, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-05-23_github-team-sport/index.html" class="no-external-icon">
 </a><a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="41" data-listing-date-sort="1715817600000" data-listing-file-modified-sort="1793032941239" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="693">
-<div class="thumbnail"><a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="41" data-listing-date-sort="1715817600000" data-listing-file-modified-sort="1798284165659" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="693">
+<div class="thumbnail"><a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external">Store Data Safely</a>
+<a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external-icon">Store Data Safely</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external">Coffee &amp; Coding</a>
+<a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external-icon">Coffee &amp; Coding</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external">
+<a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external-icon">
 <div class="listing-date">
 May 16, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-05-16_store-data-safely/index.html" class="no-external-icon">
 </a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>, <a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="42" data-listing-date-sort="1706140800000" data-listing-file-modified-sort="1793032941236" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="594">
-<div class="thumbnail"><a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="42" data-listing-date-sort="1706140800000" data-listing-file-modified-sort="1798284165656" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="594">
+<div class="thumbnail"><a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external">Coffee and Coding</a>
+<a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external-icon">Coffee and Coding</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external">Making my analytical workflow more reproducible with {targets}</a>
+<a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external-icon">Making my analytical workflow more reproducible with {targets}</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external">
+<a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 25, 2024
 </div>
-</a><div class="listing-author"><a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2024-01-25_coffee-and-coding/index.html" class="no-external-icon">
 </a><a href="mailto:jacqueline.grout1@nhs.net" target="_blank">Jacqueline Grout</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="43" data-listing-date-sort="1697500800000" data-listing-file-modified-sort="1793032941236" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="312">
-<div class="thumbnail"><a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="43" data-listing-date-sort="1697500800000" data-listing-file-modified-sort="1798284165656" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="312">
+<div class="thumbnail"><a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external">Conference Check-in App</a>
+<a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external-icon">Conference Check-in App</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external">NHS-R/NHS.pycom 2023</a>
+<a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external-icon">NHS-R/NHS.pycom 2023</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external">
+<a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 17, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-10-17_conference-check-in-app/index.html" class="no-external-icon">
 </a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="44" data-listing-date-sort="1696809600000" data-listing-file-modified-sort="1793032941231" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1612">
-<div class="thumbnail"><a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="44" data-listing-date-sort="1696809600000" data-listing-file-modified-sort="1798284165649" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1612">
+<div class="thumbnail"><a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external">System Dynamics in health and care</a>
+<a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external-icon">System Dynamics in health and care</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external">fitting square data into round models</a>
+<a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external-icon">fitting square data into round models</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external">
+<a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 9, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-10-09_nhs-r_conf_sd_in_health_social_care/index.html" class="no-external-icon">
 </a><a href="mailto:sally.thompson37@nhs.net" target="_blank">Sally Thompson</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="45" data-listing-date-sort="1694044800000" data-listing-file-modified-sort="1793032941226" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1069">
-<div class="thumbnail"><a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="45" data-listing-date-sort="1694044800000" data-listing-file-modified-sort="1798284165641" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1069">
+<div class="thumbnail"><a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external">Repeating Yourself with Functions</a>
+<a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external-icon">Repeating Yourself with Functions</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external">Coffee and Coding</a>
+<a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external-icon">Coffee and Coding</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external">
+<a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 7, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-09-07_coffee_and_coding_functions/index.html" class="no-external-icon">
 </a><a href="mailto:sally.thompson37@nhs.net" target="_blank">Sally Thompson</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="46" data-listing-date-sort="1692835200000" data-listing-file-modified-sort="1793032941225" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="782">
-<div class="thumbnail"><a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="46" data-listing-date-sort="1692835200000" data-listing-file-modified-sort="1798284165640" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="782">
+<div class="thumbnail"><a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external">Coffee and Coding</a>
+<a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external-icon">Coffee and Coding</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external">Working with Geospatial Data in R</a>
+<a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external-icon">Working with Geospatial Data in R</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external">
+<a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 24, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-08-24_coffee-and-coding_geospatial/index.html" class="no-external-icon">
 </a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="47" data-listing-date-sort="1692748800000" data-listing-file-modified-sort="1793032941225" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2855">
-<div class="thumbnail"><a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="47" data-listing-date-sort="1692748800000" data-listing-file-modified-sort="1798284165640" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2855">
+<div class="thumbnail"><a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external">Unit testing in R</a>
+<a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external-icon">Unit testing in R</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external">NHS-R Community Webinar</a>
+<a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external-icon">NHS-R Community Webinar</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external">
+<a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 23, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-08-23_nhs-r_unit-testing/index.html" class="no-external-icon">
 </a><a href="tom.jemmett@gmail.com" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="48" data-listing-date-sort="1690934400000" data-listing-file-modified-sort="1793032941225" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="607">
-<div class="thumbnail"><a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="48" data-listing-date-sort="1690934400000" data-listing-file-modified-sort="1798284165624" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="859">
+<div class="thumbnail"><a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external">Travels with R and Python</a>
+<a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external-icon">Everything you ever wanted to know about data science</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external">the power of data science in healthcare</a>
+<a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external-icon">but were too afraid to ask</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external">
+<a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 2, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="49" data-listing-date-sort="1690934400000" data-listing-file-modified-sort="1793032941215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="859">
-<div class="thumbnail"><a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="49" data-listing-date-sort="1690934400000" data-listing-file-modified-sort="1798284165640" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="607">
+<div class="thumbnail"><a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external">Everything you ever wanted to know about data science</a>
+<a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external-icon">Travels with R and Python</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external">but were too afraid to ask</a>
+<a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external-icon">the power of data science in healthcare</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external">
+<a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 2, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-02-01_what-is-data-science/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-08-02_mlcsu-ksn-meeting/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="50" data-listing-date-sort="1689033600000" data-listing-file-modified-sort="1793032941222" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4374">
-<div class="thumbnail"><a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="50" data-listing-date-sort="1689033600000" data-listing-file-modified-sort="1798284165635" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4374">
+<div class="thumbnail"><a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external">An Introduction to the New Hospital Programme Demand Model</a>
+<a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external-icon">An Introduction to the New Hospital Programme Demand Model</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external">HACA 2023</a>
+<a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external-icon">HACA 2023</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external">
+<a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 11, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-07-11_haca-nhp-demand-model/index.html" class="no-external-icon">
 </a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="51" data-listing-date-sort="1684800000000" data-listing-file-modified-sort="1793032941222" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="653">
-<div class="thumbnail"><a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="51" data-listing-date-sort="1684800000000" data-listing-file-modified-sort="1798284165635" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="653">
+<div class="thumbnail"><a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external">What good data science looks like</a>
+<a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external-icon">What good data science looks like</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external">
+<a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external-icon">
 <div class="listing-date">
 May 23, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-05-23_data-science-for-good/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="52" data-listing-date-sort="1684108800000" data-listing-file-modified-sort="1793032941221" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="423">
-<div class="thumbnail"><a href="../presentations/2023-05-15_text-mining/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="52" data-listing-date-sort="1684108800000" data-listing-file-modified-sort="1798284165634" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="423">
+<div class="thumbnail"><a href="../presentations/2023-05-15_text-mining/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-05-15_text-mining/index.html" class="no-external">Text mining of patient experience data</a>
+<a href="../presentations/2023-05-15_text-mining/index.html" class="no-external-icon">Text mining of patient experience data</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2023-05-15_text-mining/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2023-05-15_text-mining/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-05-15_text-mining/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-05-15_text-mining/index.html" class="no-external">
+<a href="../presentations/2023-05-15_text-mining/index.html" class="no-external-icon">
 <div class="listing-date">
 May 15, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-05-15_text-mining/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-05-15_text-mining/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="53" data-listing-date-sort="1679529600000" data-listing-file-modified-sort="1793032941221" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="291">
-<div class="thumbnail"><a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="53" data-listing-date-sort="1679529600000" data-listing-file-modified-sort="1798284165634" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="291">
+<div class="thumbnail"><a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external">Collaborative working</a>
+<a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external-icon">Collaborative working</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external">
+<a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 23, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-03-23_collaborative-working/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="54" data-listing-date-sort="1679529600000" data-listing-file-modified-sort="1793032941220" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="832">
-<div class="thumbnail"><a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="54" data-listing-date-sort="1679529600000" data-listing-file-modified-sort="1798284165633" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="832">
+<div class="thumbnail"><a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external">Coffee and Coding</a>
+<a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external-icon">Coffee and Coding</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external">{targets}</a>
+<a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external-icon">{targets}</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external">
+<a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 23, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-03-23_coffee-and-coding/index.html" class="no-external-icon">
 </a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="55" data-listing-date-sort="1678320000000" data-listing-file-modified-sort="1793032941220" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="462">
-<div class="thumbnail"><a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="55" data-listing-date-sort="1678320000000" data-listing-file-modified-sort="1798284165624" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="680">
+<div class="thumbnail"><a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external">RAP</a>
+<a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external-icon">Coffee and Coding</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external">what is it and how can my team start using it effectively?</a>
+<a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external-icon">Good Coding Practices</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external">
+<a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 9, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external">
-</a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
-</div>
-
-</div>
-</div>
-<div class="quarto-post image-right" data-index="56" data-listing-date-sort="1678320000000" data-listing-file-modified-sort="1793032941215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="680">
-<div class="thumbnail"><a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external">
-
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external">Coffee and Coding</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external">Good Coding Practices</a>
-</div>
-<div class="delink listing-description"><a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external">
-
-</a></div>
-</div>
-<div class="metadata">
-<a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external">
-<div class="listing-date">
-Mar 9, 2023
-</div>
-</a><div class="listing-author"><a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-03-09_coffee-and-coding/index.html" class="no-external-icon">
 </a><a href="mailto:thomas.jemmett@nhs.net" target="_blank">Tom Jemmett</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="57" data-listing-date-sort="1677110400000" data-listing-file-modified-sort="1793032941215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="453">
-<div class="thumbnail"><a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="56" data-listing-date-sort="1678320000000" data-listing-file-modified-sort="1798284165633" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="462">
+<div class="thumbnail"><a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external">Coffee and coding</a>
+<a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external-icon">RAP</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external">Intro session</a>
+<a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external-icon">what is it and how can my team start using it effectively?</a>
 </div>
-<div class="delink listing-description"><a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external">
+<div class="listing-description">
+<a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external">
+<a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 9, 2023
+</div>
+</a><div class="listing-author"><a href="../presentations/2023-03-09_midlands-analyst-rap/index.html" class="no-external-icon">
+</a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="57" data-listing-date-sort="1677110400000" data-listing-file-modified-sort="1798284165624" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="453">
+<div class="thumbnail"><a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external-icon">Coffee and coding</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external-icon">Intro session</a>
+</div>
+<div class="listing-description">
+<a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external-icon">
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 23, 2023
 </div>
-</a><div class="listing-author"><a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external">
+</a><div class="listing-author"><a href="../presentations/2023-02-23_coffee-and-coding/index.html" class="no-external-icon">
 </a><a href="mailto:chris.beeley1@nhs.net" target="_blank">Chris Beeley</a>
 </div>
 
@@ -2046,15 +2117,50 @@ Feb 23, 2023
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -2133,7 +2239,8 @@ Feb 23, 2023
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2142,8 +2249,69 @@ Feb 23, 2023
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2157,6 +2325,7 @@ Feb 23, 2023
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2319,44 +2488,54 @@ Feb 23, 2023
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2454,6 +2633,9 @@ Feb 23, 2023
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

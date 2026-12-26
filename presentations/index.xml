@@ -9,14 +9,14 @@
 <link>https://the-strategy-unit.github.io/data_science/presentations/</link>
 <atom:link href="https://the-strategy-unit.github.io/data_science/presentations/index.xml" rel="self" type="application/rss+xml"/>
 <description>Blogs from the Data Science Team at The Strategy Unit</description>
-<generator>quarto-1.10.19</generator>
-<lastBuildDate>Mon, 26 Oct 2026 16:42:21 GMT</lastBuildDate>
+<generator>quarto-1.11.10</generator>
+<lastBuildDate>Sat, 26 Dec 2026 11:22:45 GMT</lastBuildDate>
 <item>
   <title></title>
   <link>https://the-strategy-unit.github.io/data_science/presentations/2026-10-14_capcon_team_brief/</link>
   <description><![CDATA[ undefined ]]></description>
   <guid>https://the-strategy-unit.github.io/data_science/presentations/2026-10-14_capcon_team_brief/</guid>
-  <pubDate>Mon, 26 Oct 2026 16:42:21 GMT</pubDate>
+  <pubDate>Sat, 26 Dec 2026 11:22:45 GMT</pubDate>
 </item>
 <item>
   <title></title>
@@ -79,14 +79,6 @@
 <item>
   <title></title>
   <dc:creator>[Chris Beeley](mailto:chris.beeley1@nhs.net)</dc:creator>
-  <link>https://the-strategy-unit.github.io/data_science/presentations/2025-12-04_whose_application/</link>
-  <description><![CDATA[ undefined ]]></description>
-  <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-12-04_whose_application/</guid>
-  <pubDate>Thu, 04 Dec 2025 00:00:00 GMT</pubDate>
-</item>
-<item>
-  <title></title>
-  <dc:creator>[Chris Beeley](mailto:chris.beeley1@nhs.net)</dc:creator>
   <link>https://the-strategy-unit.github.io/data_science/presentations/2025-12-04_multidisciplinary_pipelines/</link>
   <description><![CDATA[ undefined ]]></description>
   <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-12-04_multidisciplinary_pipelines/</guid>
@@ -94,11 +86,11 @@
 </item>
 <item>
   <title></title>
-  <dc:creator>[Tom Jemmett](mailto:thomas.jemmett@nhs.net)</dc:creator>
-  <link>https://the-strategy-unit.github.io/data_science/presentations/2025-11-14_unit-testing/</link>
+  <dc:creator>[Chris Beeley](mailto:chris.beeley1@nhs.net)</dc:creator>
+  <link>https://the-strategy-unit.github.io/data_science/presentations/2025-12-04_whose_application/</link>
   <description><![CDATA[ undefined ]]></description>
-  <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-11-14_unit-testing/</guid>
-  <pubDate>Fri, 14 Nov 2025 00:00:00 GMT</pubDate>
+  <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-12-04_whose_application/</guid>
+  <pubDate>Thu, 04 Dec 2025 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title></title>
@@ -110,12 +102,11 @@
 </item>
 <item>
   <title></title>
-  <dc:creator>[Jacqueline Grout](mailto:jacqueline.grout@nhs.net)</dc:creator>
-  <dc:creator>[Matt Dray](mailto:matt.dray@nhs.net)</dc:creator>
-  <link>https://the-strategy-unit.github.io/data_science/presentations/2025-11-13_nhsrpysoc-2025-word/</link>
+  <dc:creator>[Tom Jemmett](mailto:thomas.jemmett@nhs.net)</dc:creator>
+  <link>https://the-strategy-unit.github.io/data_science/presentations/2025-11-14_unit-testing/</link>
   <description><![CDATA[ undefined ]]></description>
-  <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-11-13_nhsrpysoc-2025-word/</guid>
-  <pubDate>Thu, 13 Nov 2025 00:00:00 GMT</pubDate>
+  <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-11-14_unit-testing/</guid>
+  <pubDate>Fri, 14 Nov 2025 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title></title>
@@ -123,6 +114,15 @@
   <link>https://the-strategy-unit.github.io/data_science/presentations/2025-11-13_error_messages_with_cli/</link>
   <description><![CDATA[ undefined ]]></description>
   <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-11-13_error_messages_with_cli/</guid>
+  <pubDate>Thu, 13 Nov 2025 00:00:00 GMT</pubDate>
+</item>
+<item>
+  <title></title>
+  <dc:creator>[Jacqueline Grout](mailto:jacqueline.grout@nhs.net)</dc:creator>
+  <dc:creator>[Matt Dray](mailto:matt.dray@nhs.net)</dc:creator>
+  <link>https://the-strategy-unit.github.io/data_science/presentations/2025-11-13_nhsrpysoc-2025-word/</link>
+  <description><![CDATA[ undefined ]]></description>
+  <guid>https://the-strategy-unit.github.io/data_science/presentations/2025-11-13_nhsrpysoc-2025-word/</guid>
   <pubDate>Thu, 13 Nov 2025 00:00:00 GMT</pubDate>
 </item>
 <item>

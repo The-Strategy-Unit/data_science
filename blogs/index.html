@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c4ac308294654e78a3569e6608015f0a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5875eea72592f6bdc3071cc55df59a86.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c4ac308294654e78a3569e6608015f0a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f5c9f1eb86e8f7be87d0d92a1a6ab761.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4e6c7b1e9956dfec93e6eab3b5466754.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f5c9f1eb86e8f7be87d0d92a1a6ab761.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -101,12 +102,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -141,7 +136,7 @@ window.Quarto = {
 
 <link rel="alternate" type="application/rss+xml" title="Data Science @ The Strategy Unit" href="index.xml" data-external="1"></head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -164,6 +159,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -193,13 +189,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -293,6 +295,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -307,15 +310,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Data Science @ The Strategy Unit</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -373,8 +375,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -386,7 +389,7 @@ window.Quarto = {
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(25)</span></div><div class="category" data-category="QWdpbGU=">Agile <span class="quarto-category-count">(2)</span></div><div class="category" data-category="QUk=">AI <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RGF0YSUyMFNjaWVuY2U=">Data Science <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YSUyMHNjaWVuY2U=">data science <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGVwbG95bWVudA==">deployment <span class="quarto-category-count">(2)</span></div><div class="category" data-category="R2l0">Git <span class="quarto-category-count">(5)</span></div><div class="category" data-category="Z2l0">git <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2l0SHVi">GitHub <span class="quarto-category-count">(8)</span></div><div class="category" data-category="SGlzdG9yeQ==">History <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW1wdXRhdGlvbg==">imputation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="a25vd2xlZGdlJTIwbWFuYWdlbWVudA==">knowledge management <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bGVhcm5pbmc=">learning <span class="quarto-category-count">(12)</span></div><div class="category" data-category="TUlDRQ==">MICE <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TkxQ">NLP <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cGVyZm9ybWFuY2U=">performance <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG9zaXRyb24=">Positron <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHVycnI=">purrr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(6)</span></div><div class="category" data-category="U2NydW0=">Scrum <span class="quarto-category-count">(2)</span></div><div class="category" data-category="VGVjaG5vbG9neQ==">Technology <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHV0b3JpYWw=">tutorial <span class="quarto-category-count">(6)</span></div><div class="category" data-category="dmlzdWFsaXNhdGlvbg==">visualisation <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -414,18 +417,18 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="QUklMkNEYXRhJTIwU2NpZW5jZSUyQ1RlY2hub2xvZ3klMkNIaXN0b3J5" data-listing-date-sort="1780272000000" data-listing-file-modified-sort="1793032941212" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2163">
-<div class="thumbnail"><a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="QUklMkNEYXRhJTIwU2NpZW5jZSUyQ1RlY2hub2xvZ3klMkNIaXN0b3J5" data-listing-date-sort="1780272000000" data-listing-file-modified-sort="1798284165619" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2163">
+<div class="thumbnail"><a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/desktop-publishing-essay-quality.jpg" alt="Newspaper clipping with the headline 'Do our students pen failure with colorful computers?' from an educational journal in the 1980s. Shared by Pessimists Archive"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external">We’ve Been Here Before</a>
+<a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external-icon">We’ve Been Here Before</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external">A brief history of our scepticism towards new technology, and what it means for AI today</a>
+<a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external-icon">A brief history of our scepticism towards new technology, and what it means for AI today</a>
 </div>
 <div class="listing-categories">
 
@@ -438,31 +441,30 @@ window.Quarto = {
 <div class="listing-category" onclick="window.quartoListingCategory('SGlzdG9yeQ=='); return false;">History</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external-icon">
 In Plato’s <em>Phaedrus</em>, over 2,000 years ago, Socrates tells a story about a dangerous new technology that would erode memory, encourage shallow thinking, and give people the…<em></em><sup></sup>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external">
+<a href="../blogs/posts/2026-06-01_a-brief-history-of-scepticism-towards-new-tech/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 1, 2026
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNrbm93bGVkZ2UlMjBtYW5hZ2VtZW50JTJDR2l0SHVi" data-listing-date-sort="1780012800000" data-listing-file-modified-sort="1793032941206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1960">
-<div class="thumbnail"><a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="1" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNrbm93bGVkZ2UlMjBtYW5hZ2VtZW50JTJDR2l0SHVi" data-listing-date-sort="1780012800000" data-listing-file-modified-sort="1798284165608" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1960">
+<div class="thumbnail"><a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2026-05-28_brain_plates/inside_out.gif"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external">📆 Day plans and brain plates 🤯</a>
+<a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external-icon">📆 Day plans and brain plates 🤯</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMHNjaWVuY2U='); return false;">data science</div>
@@ -472,30 +474,32 @@ Jun 1, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0SHVi'); return false;">GitHub</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external-icon">
 In our data science team, we recently started having fortnightly ‘side-quests and support’ meetings. RD The whole team is invited, and the blurb that goes along with the…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external">
+<a href="../blogs/posts/2026-05-28_brain_plates/index.html" class="no-external-icon">
 <div class="listing-date">
 May 29, 2026
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="R2l0JTJDR2l0SHVi" data-listing-date-sort="1779408000000" data-listing-file-modified-sort="1793032941204" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="659">
-<div class="thumbnail"><a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="R2l0JTJDR2l0SHVi" data-listing-date-sort="1779408000000" data-listing-file-modified-sort="1798284165606" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="659">
+<div class="thumbnail"><a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external">Code Review Etiquette with GitHub Copilot</a>
+<a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external-icon">Code Review Etiquette with GitHub Copilot</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external">Best practices for collaborating with AI-powered review</a>
+<a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external-icon">Best practices for collaborating with AI-powered review</a>
 </div>
 <div class="listing-categories">
 
@@ -504,30 +508,32 @@ May 29, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0SHVi'); return false;">GitHub</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external-icon">
 <em>“Do I have to wait for GitHub Copilot comments to be addressed before I start my code review?”</em>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external">
+<a href="../blogs/posts/2026-05-22-review-etiquette-with-gh-copilot/index.html" class="no-external-icon">
 <div class="listing-date">
 May 22, 2026
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="UHl0aG9uJTJDZGF0YSUyMHNjaWVuY2UlMkNwZXJmb3JtYW5jZQ==" data-listing-date-sort="1762473600000" data-listing-file-modified-sort="1793032941200" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2413">
-<div class="thumbnail"><a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="UHl0aG9uJTJDZGF0YSUyMHNjaWVuY2UlMkNwZXJmb3JtYW5jZQ==" data-listing-date-sort="1762473600000" data-listing-file-modified-sort="1798284165600" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2413">
+<div class="thumbnail"><a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-11-07_pandas_vs_polars/Rolling-Panda-1647869962.gif" alt="Panda"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external">Pandas vs.&nbsp;Polars</a>
+<a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external-icon">Pandas vs.&nbsp;Polars</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external">Accelerating Healthcare Data Processing</a>
+<a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external-icon">Accelerating Healthcare Data Processing</a>
 </div>
 <div class="listing-categories">
 
@@ -538,31 +544,30 @@ May 22, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('cGVyZm9ybWFuY2U='); return false;">performance</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external-icon">
 Data processing is at the heart of our work at the Strategy Unit. As our datasets have grown and NHP model has become more complex, we’ve found that our pipeline takes…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external">
+<a href="../blogs/posts/2025-11-07_pandas_vs_polars/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 7, 2025
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="R2l0JTJDR2l0SHVi" data-listing-date-sort="1758153600000" data-listing-file-modified-sort="1793032941197" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="749">
-<div class="thumbnail"><a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="R2l0JTJDR2l0SHVi" data-listing-date-sort="1758153600000" data-listing-file-modified-sort="1798284165596" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="749">
+<div class="thumbnail"><a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-09-18_verifying_git_commits/nhp_inputs-commits.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external">Verifying Git Commits</a>
+<a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external-icon">Verifying Git Commits</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0'); return false;">Git</div>
@@ -570,32 +575,31 @@ Nov 7, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0SHVi'); return false;">GitHub</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external-icon">
 Ever looked at a list of commits on GitHub and noticed ✅ green checks next to some commits, but not others?<br>
 Wondered what they mean?
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external">
+<a href="../blogs/posts/2025-09-18_verifying_git_commits/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 18, 2025
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="UiUyQ1Bvc2l0cm9uJTJDR2l0" data-listing-date-sort="1757376000000" data-listing-file-modified-sort="1793032941197" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1214">
-<div class="thumbnail"><a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="UiUyQ1Bvc2l0cm9uJTJDR2l0" data-listing-date-sort="1757376000000" data-listing-file-modified-sort="1798284165596" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1214">
+<div class="thumbnail"><a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-09-09_positron_for_product/PST-Blog-PositronforProductOwners-A.jpg" alt="A data scientist working and an inset of the Positron IDE"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external">Positron for Product Owners</a>
+<a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external-icon">Positron for Product Owners</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
@@ -605,30 +609,32 @@ Sep 18, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0'); return false;">Git</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external-icon">
 The clever cookies at Posit (creators of RStudio) recently released Positron, their new ‘next generation’ integrated development environment (IDE), after 2+ years of…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external">
+<a href="../blogs/posts/2025-09-09_positron_for_product/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 9, 2025
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ2ltcHV0YXRpb24lMkNsZWFybmluZyUyQ01JQ0U=" data-listing-date-sort="1753660800000" data-listing-file-modified-sort="1793032941189" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6432">
-<div class="thumbnail"><a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ2ltcHV0YXRpb24lMkNsZWFybmluZyUyQ01JQ0U=" data-listing-date-sort="1753660800000" data-listing-file-modified-sort="1798284165583" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6432">
+<div class="thumbnail"><a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-07-28_imputing-data/mice_imputation.jpg" alt="A mouse looking at a wall of binary data containing missing values. The mouse is imputing the missing values, which are coloured red."  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external">Imputing missing data</a>
+<a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external-icon">Imputing missing data</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external">(Sometimes) making things up can improve the quality of your analysis</a>
+<a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external-icon">(Sometimes) making things up can improve the quality of your analysis</a>
 </div>
 <div class="listing-categories">
 
@@ -641,30 +647,32 @@ Sep 9, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('TUlDRQ=='); return false;">MICE</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external-icon">
 In the world of data analysis, missing values can feel like puzzle pieces that just won’t fit, leaving analysts frustrated and insights incomplete. But what if I told you…<em></em>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external">
+<a href="../blogs/posts/2025-07-28_imputing-data/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 28, 2025
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="R2l0SHViJTJDU2NydW0lMkNBZ2lsZQ==" data-listing-date-sort="1750377600000" data-listing-file-modified-sort="1793032941183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="663">
-<div class="thumbnail"><a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="R2l0SHViJTJDU2NydW0lMkNBZ2lsZQ==" data-listing-date-sort="1750377600000" data-listing-file-modified-sort="1798284165571" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="663">
+<div class="thumbnail"><a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-06-20-how-we-sprint/wallace-and-gromit-train.gif" alt="Gromit laying train tracks down before a fast moving train."  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external">What does a scrummaster do, anyway?</a>
+<a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external-icon">What does a scrummaster do, anyway?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external">How we manage sprints at the Strategy Unit Data Science team</a>
+<a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external-icon">How we manage sprints at the Strategy Unit Data Science team</a>
 </div>
 <div class="listing-categories">
 
@@ -675,30 +683,32 @@ Jul 28, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('QWdpbGU='); return false;">Agile</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external-icon">
 We use sprints to manage our workload developing the open source NHP Model and several adjacent products. We’ve written before about sprint roles: Claire as Product Owner and …<em></em>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external">
+<a href="../blogs/posts/2025-06-20-how-we-sprint/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 20, 2025
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="R2l0SHViJTJDU2NydW0lMkNBZ2lsZQ==" data-listing-date-sort="1747353600000" data-listing-file-modified-sort="1793032941183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1014">
-<div class="thumbnail"><a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="R2l0SHViJTJDU2NydW0lMkNBZ2lsZQ==" data-listing-date-sort="1747353600000" data-listing-file-modified-sort="1798284165571" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1014">
+<div class="thumbnail"><a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-05-16 data-science-as-a-product/StockCake-Healthcare Data Analysis_1747409640.jpg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external">Data science as a product</a>
+<a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external-icon">Data science as a product</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external">Bringing together analysts, data scientists, and customers to better serve patients and the whole NHS</a>
+<a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external-icon">Bringing together analysts, data scientists, and customers to better serve patients and the whole NHS</a>
 </div>
 <div class="listing-categories">
 
@@ -709,12 +719,14 @@ Jun 20, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('QWdpbGU='); return false;">Agile</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external-icon">
 Data science in healthcare is booming. Every day new advances emerge that promise to deepen understanding, improve screening or optimise treatments. But as this panoply of…<br>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external">
+<a href="../blogs/posts/2025-05-16 data-science-as-a-product/index.html" class="no-external-icon">
 <div class="listing-date">
 May 16, 2025
 </div>
@@ -724,19 +736,16 @@ Claire Welsh
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="bGVhcm5pbmclMkNOTFAlMkNBSQ==" data-listing-date-sort="1746489600000" data-listing-file-modified-sort="1793032941182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="947">
-<div class="thumbnail"><a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="bGVhcm5pbmclMkNOTFAlMkNBSQ==" data-listing-date-sort="1746489600000" data-listing-file-modified-sort="1798284165569" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="947">
+<div class="thumbnail"><a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-05-06_NLP-hackathon/mission_impossible.jpg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external">Taking a Hackathon approach to exploring new methods in NLP</a>
+<a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external-icon">Taking a Hackathon approach to exploring new methods in NLP</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
@@ -746,12 +755,14 @@ Claire Welsh
 <div class="listing-category" onclick="window.quartoListingCategory('QUk='); return false;">AI</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external-icon">
 At the Strategy Unit, we’re lucky to have an awesome Evaluation team who often process and categorise large amounts of free text in the work that they do. This can be a…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external">
+<a href="../blogs/posts/2025-05-06_NLP-hackathon/index.html" class="no-external-icon">
 <div class="listing-date">
 May 6, 2025
 </div>
@@ -761,19 +772,16 @@ YiWen Hon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="R2l0SHViJTJDbGVhcm5pbmclMkNkZXBsb3ltZW50" data-listing-date-sort="1745971200000" data-listing-file-modified-sort="1793032941181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1470">
-<div class="thumbnail"><a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="R2l0SHViJTJDbGVhcm5pbmclMkNkZXBsb3ltZW50" data-listing-date-sort="1745971200000" data-listing-file-modified-sort="1798284165569" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1470">
+<div class="thumbnail"><a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external">Using GitHub Apps for Authentication</a>
+<a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external-icon">Using GitHub Apps for Authentication</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0SHVi'); return false;">GitHub</div>
@@ -783,12 +791,14 @@ YiWen Hon
 <div class="listing-category" onclick="window.quartoListingCategory('ZGVwbG95bWVudA=='); return false;">deployment</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external-icon">
 Recently, we’ve been working on building an internal dashboard to monitor the repositories in our GitHub organisation. The intention is to perform various checks, such as…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external">
+<a href="../blogs/posts/2025-04-30_using-github-apps-for-authentication/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 30, 2025
 </div>
@@ -798,30 +808,29 @@ Thomas Jemmett
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1741564800000" data-listing-file-modified-sort="1793032941178" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2227">
-<div class="thumbnail"><a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="11" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1741564800000" data-listing-file-modified-sort="1798284165563" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2227">
+<div class="thumbnail"><a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2024-11-29-mapping-my-r-learning/Nebula.jpg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external">Mapping my R journey so far: ten things that I have done along the way</a>
+<a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external-icon">Mapping my R journey so far: ten things that I have done along the way</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external-icon">
 This blog post follows up from a talk I gave last year at coffee and coding about my experiences of learning how to code using Rstudio. Here I build on that talk to share…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external">
+<a href="../blogs/posts/2024-11-29-mapping-my-r-learning/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 10, 2025
 </div>
@@ -831,19 +840,16 @@ Sheila Ali
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="TkxQJTJDUHl0aG9uJTJDdHV0b3JpYWw=" data-listing-date-sort="1735862400000" data-listing-file-modified-sort="1793032941181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="767">
-<div class="thumbnail"><a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-categories="TkxQJTJDUHl0aG9uJTJDdHV0b3JpYWw=" data-listing-date-sort="1735862400000" data-listing-file-modified-sort="1798284165569" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="767">
+<div class="thumbnail"><a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-01-03_text-vectorization/NLP - text vectorisation_files/figure-html/a8008e62-48cb-4ecc-ac9c-1a4ec4bceee4-1-4310763b-ece9-458a-b345-2dc4902b093b.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external">Introduction to text vectorization</a>
+<a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external-icon">Introduction to text vectorization</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TkxQ'); return false;">NLP</div>
@@ -853,12 +859,14 @@ Sheila Ali
 <div class="listing-category" onclick="window.quartoListingCategory('dHV0b3JpYWw='); return false;">tutorial</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external-icon">
 <p>What is it and why do we care? First steps in Natural Language Processing</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external">
+<a href="../blogs/posts/2025-01-03_text-vectorization/NLP - text vectorisation.html" class="no-external-icon">
 <div class="listing-date">
 Jan 3, 2025
 </div>
@@ -868,19 +876,16 @@ YiWen Hon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="R2l0SHViJTJDbGVhcm5pbmclMkNkZXBsb3ltZW50" data-listing-date-sort="1733270400000" data-listing-file-modified-sort="1793032941179" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1270">
-<div class="thumbnail"><a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-categories="R2l0SHViJTJDbGVhcm5pbmclMkNkZXBsb3ltZW50" data-listing-date-sort="1733270400000" data-listing-file-modified-sort="1798284165564" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1270">
+<div class="thumbnail"><a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2024-12-04-gha-branch-preview/deploy-pr-preview.PNG" alt="Screenshot of a conversation from GitHub with a GitHub action for the preview."  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external">Deploy previews with GitHub pages</a>
+<a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external-icon">Deploy previews with GitHub pages</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0SHVi'); return false;">GitHub</div>
@@ -890,12 +895,14 @@ YiWen Hon
 <div class="listing-category" onclick="window.quartoListingCategory('ZGVwbG95bWVudA=='); return false;">deployment</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external-icon">
 <p>Wouldn’t it be nice if when a PR is created, you automatically got a deployed version of your changes to look at?</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external">
+<a href="../blogs/posts/2024-12-04-gha-branch-preview/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 4, 2024
 </div>
@@ -905,19 +912,16 @@ Rhian Davies
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="R2l0SHViJTJDbGVhcm5pbmc=" data-listing-date-sort="1731369600000" data-listing-file-modified-sort="1793032941167" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="437">
-<div class="thumbnail"><a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="14" data-categories="R2l0SHViJTJDbGVhcm5pbmc=" data-listing-date-sort="1731369600000" data-listing-file-modified-sort="1798284165547" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="437">
+<div class="thumbnail"><a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2024-11-12_coffee-coding-github-planner/upcoming-sessions.gif" alt="A short clip showing a person clicking on an upcoming session title. A pop up box appears with more information"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external">Using GitHub to plan and organise Coffee &amp; Coding</a>
+<a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external-icon">Using GitHub to plan and organise Coffee &amp; Coding</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0SHVi'); return false;">GitHub</div>
@@ -925,12 +929,14 @@ Rhian Davies
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external-icon">
 Coffee &amp; Coding is a fortnightly hour-long session organised by the Data Science team, open to all members of the Strategy Unit with an interest in coding. It’s been well…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external">
+<a href="../blogs/posts/2024-11-12_coffee-coding-github-planner/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 12, 2024
 </div>
@@ -940,19 +946,16 @@ YiWen Hon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="cHVycnIlMkNSJTJDdHV0b3JpYWw=" data-listing-date-sort="1723075200000" data-listing-file-modified-sort="1793032941166" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1201">
-<div class="thumbnail"><a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-categories="cHVycnIlMkNSJTJDdHV0b3JpYWw=" data-listing-date-sort="1723075200000" data-listing-file-modified-sort="1798284165545" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1201">
+<div class="thumbnail"><a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2024-08-08_map-and-nest/example_bar_chart.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external">Map and Nest</a>
+<a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external-icon">Map and Nest</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('cHVycnI='); return false;">purrr</div>
@@ -962,12 +965,14 @@ YiWen Hon
 <div class="listing-category" onclick="window.quartoListingCategory('dHV0b3JpYWw='); return false;">tutorial</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external-icon">
 I want to share a framework that I like using occasionally for data analysis. It’s the nest-and-map and it’s helped me countless times when I’m working with related…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external">
+<a href="../blogs/posts/2024-08-08_map-and-nest/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 8, 2024
 </div>
@@ -977,19 +982,16 @@ Rhian Davies
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="bGVhcm5pbmclMkNSJTJDUHl0aG9u" data-listing-date-sort="1716336000000" data-listing-file-modified-sort="1793032941165" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1200">
-<div class="thumbnail"><a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="16" data-categories="bGVhcm5pbmclMkNSJTJDUHl0aG9u" data-listing-date-sort="1716336000000" data-listing-file-modified-sort="1798284165544" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1200">
+<div class="thumbnail"><a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2024-05-22_storing-data-safely/Follow.jpg" alt="A screenshot of the upper-right corner of a SharePoint site in a web browser, highlighting a star-shaped toggle labelled 'follow'."  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external">Storing data safely</a>
+<a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external-icon">Storing data safely</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
@@ -999,45 +1001,46 @@ Rhian Davies
 <div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external-icon">
 <strong>UPDATED</strong>: Please see the Addendum to this blog, added 2025-04-03 regarding accessing data from SharePoint
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external">
+<a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external-icon">
 <div class="listing-date">
 May 22, 2024
 </div>
-</a><div class="listing-author"><a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external">
+</a><div class="listing-author"><a href="../blogs/posts/2024-05-22_storing-data-safely/index.html" class="no-external-icon">
 </a><a href="mailto:yiwen.hon1@nhs.net" target="_blank">YiWen Hon</a>, <a href="mailto:matt.dray@nhs.net" target="_blank">Matt Dray</a>, <a href="mailto:claire.welsh8@nhs.net" target="_blank">Claire Welsh</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1715558400000" data-listing-file-modified-sort="1793032941164" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="271">
-<div class="thumbnail"><a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="17" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1715558400000" data-listing-file-modified-sort="1798284165544" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="271">
+<div class="thumbnail"><a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external">One year of coffee &amp; coding</a>
+<a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external-icon">One year of coffee &amp; coding</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external-icon">
 The data science team have been running coffee &amp; coding sessions for just over a year now. When I joined that Strategy Unit, I was really pleased to see these sessions…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external">
+<a href="../blogs/posts/2024-05-13_one-year-coffee-code/index.html" class="no-external-icon">
 <div class="listing-date">
 May 13, 2024
 </div>
@@ -1047,19 +1050,16 @@ Rhian Davies
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="bGVhcm5pbmclMkNS" data-listing-date-sort="1710979200000" data-listing-file-modified-sort="1793032941164" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1833">
-<div class="thumbnail"><a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="18" data-categories="bGVhcm5pbmclMkNS" data-listing-date-sort="1710979200000" data-listing-file-modified-sort="1798284165542" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1833">
+<div class="thumbnail"><a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2024-03-21_rstudio-tips/command-palette.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external">RStudio Tips and Tricks</a>
+<a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external-icon">RStudio Tips and Tricks</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
@@ -1067,12 +1067,14 @@ Rhian Davies
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external-icon">
 In a recent Coffee &amp; Coding session we chatted about tips and tricks for RStudio, the popular and free Integrated Development Environment (IDE) that many Strategy Unit…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external">
+<a href="../blogs/posts/2024-03-21_rstudio-tips/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 21, 2024
 </div>
@@ -1082,19 +1084,16 @@ Matt Dray
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="bGVhcm5pbmclMkN0dXRvcmlhbCUyQ3Zpc3VhbGlzYXRpb24lMkNS" data-listing-date-sort="1709078400000" data-listing-file-modified-sort="1793032941163" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4168">
-<div class="thumbnail"><a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="19" data-categories="bGVhcm5pbmclMkN0dXRvcmlhbCUyQ3Zpc3VhbGlzYXRpb24lMkNS" data-listing-date-sort="1709078400000" data-listing-file-modified-sort="1798284165541" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4168">
+<div class="thumbnail"><a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external">Visualising participant recruitment in R using Sankey plots</a>
+<a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external-icon">Visualising participant recruitment in R using Sankey plots</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
@@ -1106,12 +1105,14 @@ Matt Dray
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external-icon">
 Sankey diagrams are great tools to visualise flows through a system. They show connections between the steps of a process where the width of the arrows is proportional to…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external">
+<a href="../blogs/posts/2024-02-28_sankey_plot/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 28, 2024
 </div>
@@ -1121,30 +1122,29 @@ Craig Parylo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1705449600000" data-listing-file-modified-sort="1793032941163" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1325">
-<div class="thumbnail"><a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="20" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1705449600000" data-listing-file-modified-sort="1798284165541" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1325">
+<div class="thumbnail"><a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external">Nearest neighbour imputation</a>
+<a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external-icon">Nearest neighbour imputation</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external-icon">
 Recently I have been gathering data by GP practice, from a variety of different sources. The ultimate purpose of my project is to be able to report at an ICB/sub-ICB level<sup>1</sup>.…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external">
+<a href="../blogs/posts/2024-01-17_nearest_neighbour/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 17, 2024
 </div>
@@ -1154,30 +1154,29 @@ Jacqueline Grout
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1704844800000" data-listing-file-modified-sort="1793032941163" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="337">
-<div class="thumbnail"><a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="21" data-categories="bGVhcm5pbmc=" data-listing-date-sort="1704844800000" data-listing-file-modified-sort="1798284165541" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="337">
+<div class="thumbnail"><a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external">Advent of Code and Test Driven Development</a>
+<a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external-icon">Advent of Code and Test Driven Development</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('bGVhcm5pbmc='); return false;">learning</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external-icon">
 Advent of Code is an annual event, where daily coding puzzles are released from 1st – 24th December. We ran one of our fortnightly Coffee &amp; Coding sessions introducing…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external">
+<a href="../blogs/posts/2024-01-10_advent-of-code-and-test-driven-development/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 10, 2024
 </div>
@@ -1187,19 +1186,50 @@ YiWen Hon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="22" data-categories="Z2l0JTJDdHV0b3JpYWw=" data-listing-date-sort="1682467200000" data-listing-file-modified-sort="1793032941163" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="290">
-<div class="thumbnail"><a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="22" data-categories="R2l0JTJDdHV0b3JpYWw=" data-listing-date-sort="1682467200000" data-listing-file-modified-sort="1798284165541" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="372">
+<div class="thumbnail"><a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external">Reinstalling R Packages</a>
+<a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external-icon">Alternative remote repositories</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external"></a>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('R2l0'); return false;">Git</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHV0b3JpYWw='); return false;">tutorial</div>
+
 </div>
+<div class="listing-description">
+<a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external-icon">
+It’s great when someone send’s you a pull request on GitHub to fix bugs or add new features to your project, but you probably always want to check the other persons work in…
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 26, 2023
+</div>
+<div class="listing-author">
+Tom Jemmett
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="23" data-categories="Z2l0JTJDdHV0b3JpYWw=" data-listing-date-sort="1682467200000" data-listing-file-modified-sort="1798284165541" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="290">
+<div class="thumbnail"><a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external-icon">Reinstalling R Packages</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Z2l0'); return false;">git</div>
@@ -1207,12 +1237,14 @@ YiWen Hon
 <div class="listing-category" onclick="window.quartoListingCategory('dHV0b3JpYWw='); return false;">tutorial</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external-icon">
 R 4.3.0 was released last week. Anytime you update R you will probably find yourself in the position where no packages are installed. This is by design - the packages that…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external">
+<a href="../blogs/posts/2023-04-26_reinstalling-r-packages/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 26, 2023
 </div>
@@ -1222,54 +1254,16 @@ Tom Jemmett
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="23" data-categories="R2l0JTJDdHV0b3JpYWw=" data-listing-date-sort="1682467200000" data-listing-file-modified-sort="1793032941163" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="372">
-<div class="thumbnail"><a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external">
-
-<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external">Alternative remote repositories</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external"></a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('R2l0'); return false;">Git</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('dHV0b3JpYWw='); return false;">tutorial</div>
-
-</div>
-<div class="delink listing-description"><a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external">
-It’s great when someone send’s you a pull request on GitHub to fix bugs or add new features to your project, but you probably always want to check the other persons work in…
-</a></div>
-</div>
-<div class="metadata">
-<a href="../blogs/posts/2023-04-26_alternative_remotes/index.html" class="no-external">
-<div class="listing-date">
-Apr 26, 2023
-</div>
-<div class="listing-author">
-Tom Jemmett
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="24" data-categories="R2l0JTJDdHV0b3JpYWw=" data-listing-date-sort="1679616000000" data-listing-file-modified-sort="1793032941163" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="885">
-<div class="thumbnail"><a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="24" data-categories="R2l0JTJDdHV0b3JpYWw=" data-listing-date-sort="1679616000000" data-listing-file-modified-sort="1798284165541" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="885">
+<div class="thumbnail"><a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2023-03-24_hotfix-with-git/index_files/figure-html/unnamed-chunk-1-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external">Creating a hotfix with git</a>
+<a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external-icon">Creating a hotfix with git</a>
 </h3>
-<div class="listing-subtitle">
-<a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('R2l0'); return false;">Git</div>
@@ -1277,12 +1271,14 @@ Tom Jemmett
 <div class="listing-category" onclick="window.quartoListingCategory('dHV0b3JpYWw='); return false;">tutorial</div>
 
 </div>
-<div class="delink listing-description"><a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external-icon">
 I recently discovered a bug in a code-base which needed to be fixed and deployed back to production A.S.A.P., but since the last release the code has moved on significantly.…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external">
+<a href="../blogs/posts/2023-03-24_hotfix-with-git/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 24, 2023
 </div>
@@ -1299,15 +1295,50 @@ Tom Jemmett
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1386,7 +1417,8 @@ Tom Jemmett
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1395,8 +1427,69 @@ Tom Jemmett
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1410,6 +1503,7 @@ Tom Jemmett
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1572,44 +1666,54 @@ Tom Jemmett
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1707,6 +1811,9 @@ Tom Jemmett
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

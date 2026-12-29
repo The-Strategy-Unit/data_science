@@ -34,7 +34,7 @@ Make sure to update the relevant parts above. If you do not wish to use a subtit
 include your name as a clickable email link by just entering your NAME for the author.
 
 The generic footer link should be updated by changing the ds_presentations reference which follows just after the yaml
-header. It's often a good idea though to create a [tinyurl](https://tinyurl.com/app) for the link, and then change the
+header. It's often a good idea though to create a [tinyurl](https://tinyurl.com/) for the link, and then change the
 link to be something easy for users to type in (for example, see `2023-07-11_haca-nhp-demand-model`'s yaml header).
 
 You can change the default height and width of the slides, for example to 1080p by adding:

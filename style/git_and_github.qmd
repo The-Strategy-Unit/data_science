@@ -30,6 +30,18 @@ Issues are a good record to explain what a PR is for.
 It's also a useful area for input from other members of the team.
 :::
 
+### Plan the work together
+
+Before picking up an issue, agree what result would let someone else close it.
+For an analysis, include a small input and the output you expect, using synthetic data where necessary.
+For example, if two admissions belong to the same patient, should the table count one patient or two admissions?
+Resolve that question in the issue so that the decision survives a change of analyst.
+
+When planning a milestone, group the issues that contribute to the same deliverable.
+Use labels to distinguish the work you need for this release from improvements that can wait.
+Link any blocking issues and agree the order of work.
+For example, agree the counting rule before splitting the work on the summary table and the chart between two people.
+
 ### Obtain the code
 
 To contribute to someone else's code, you will first need to clone a copy of their repository onto your computer.
@@ -93,6 +105,16 @@ At this point, the person who is assigned to the PR can complete the merge.
 Most merges will be the default `Create a merge commit` but sometimes you may wish to `Squash and merge`.
 As the person requesting the PR, you can select whichever option is wanted from the drop-down in GitHub as part of the PR.
 :::
+
+### Hand over a change for review
+
+Give the reviewer a route through the work.
+Link the issue, point to the entry point for the analysis and describe how to reproduce the result from a clean session.
+Include an expected value they can check independently.
+In the admissions example, the reviewer could run the analysis on the two-row example and compare the table and chart with the agreed count.
+
+If the review uncovers a separate improvement, record it in a linked issue.
+If it changes the agreed counting rule, update the original issue and the example before asking for another review.
 
 ### Reviewing methodology
 
